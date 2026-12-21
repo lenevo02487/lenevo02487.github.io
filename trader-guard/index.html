@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trader Loss-Guard — Revenge trading se kitna gaya, sach jaano</title>
+<meta name="description" content="Apni trade CSV dalo, charges ke saath asal net P&L dekho, revenge/FOMO trades pakdo, daily loss limit ki warning pao. Profit ka koi vaada nahi — sirf sach wali report.">
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--txt:#e6edf3;--mut:#9da7b3;--grn:#3fb950;--red:#f85149;--yel:#d29922;--acc:#2f81f7}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.55}
+.wrap{max-width:920px;margin:auto;padding:20px}
+h1{font-size:2rem;line-height:1.2;margin:.4em 0}h2{margin-top:1.6em}
+.sub{color:var(--mut);font-size:1.05rem}
+.stat{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+.stat div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;flex:1;min-width:200px}
+.stat b{font-size:1.6rem;color:var(--red);display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0}
+button{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:11px 18px;font-size:1rem;cursor:pointer;margin:4px 6px 4px 0}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+input[type=number]{background:var(--bg);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:9px;width:130px;font-size:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:14px 0}
+.kpi{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi small{color:var(--mut);display:block}.kpi b{font-size:1.45rem}
+.pos{color:var(--grn)}.neg{color:var(--red)}.warn{color:var(--yel)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+.alert{border:1px solid var(--red);background:rgba(248,81,73,.1);border-radius:12px;padding:14px;margin:12px 0}
+.ok{border:1px solid var(--grn);background:rgba(63,185,80,.08);border-radius:12px;padding:14px;margin:12px 0}
+.price{font-size:2.2rem;font-weight:800}
+small.note{color:var(--mut)}
+footer{color:var(--mut);font-size:.88rem;margin:34px 0}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🛡️ Trader Loss-Guard</h1>
+<p class="sub">Ek loss ke baad gusse me bada trade — wahi account saaf karta hai. Apni trade CSV dalo, <b>charges ke saath asal net P&amp;L</b> dekho, aur jaano <b>revenge/FOMO se kitna gaya</b>. Koi tip nahi, koi profit ka vaada nahi — sirf tumhare apne number, sach ke saath.</p>
+
+<div class="stat">
+<div><b>91%</b>individual F&amp;O traders ne paisa khoya (SEBI, FY25)</div>
+<div><b>₹1,05,603 cr</b>kul net loss, ~96 lakh traders (SEBI, FY25)</div>
+<div><b>₹299/month</b>keemat — ek revenge trade se sasta</div>
+</div>
+
+<div class="card" id="app">
+<h2 style="margin-top:0">📂 Apni trades parkho — muft, yahi browser me</h2>
+<p><small class="note">Zerodha/Groww tradebook CSV chalegi (date, symbol, buy/sell, quantity, price wale column). File kahin upload nahi hoti — saara hisaab tumhare browser me hota hai. Pehle demo data se parkh lo.</small></p>
+<p>
+<input type="file" id="file" accept=".csv,text/csv">
+<button class="ghost" id="demo">▶ Demo data se parkho</button>
+</p>
+<p>Daily loss limit: ₹ <input type="number" id="limit" value="2000" min="0"> <small class="note">is se zyada gaya toh warning milegi</small></p>
+<div id="out"></div>
+</div>
+
+<h2>Ye karta kya hai?</h2>
+<ul>
+<li><b>Asal net P&amp;L</b> — brokerage, STT, exchange, GST, SEBI, stamp duty ka andaza jod kar. Broker app jo dikhata hai, charges ke baad wohi nahi rehta.</li>
+<li><b>Revenge-trade pakad</b> — loss band hone ke 30 minute ke andar usse bada trade liya? Woh flag hoga, aur usse kitna gaya woh alag dikhega.</li>
+<li><b>Daily loss limit warning</b> — jis din limit tooti, woh din laal dikhega.</li>
+<li><b>Hafte ki Hinglish report</b> — seedhi bhasha me: kitne trade, kitna gaya, sabse bura din kaun sa.</li>
+</ul>
+
+<div class="card">
+<h2 style="margin-top:0">Keemat</h2>
+<p><span class="price">₹299</span>/month</p>
+<p>Sachha vaada sirf itna hai: tumhe apne number saaf dikhenge. Profit hoga ya nahi, ye koi tool guarantee nahi kar sakta — hum bhi nahi karte. Jo tool profit ka vaada kare, usse bacho.</p>
+<p><a href="mailto:noble02487@gmail.com?subject=Trader%20Loss-Guard%20chahiye">noble02487@gmail.com par likho</a> — pehle demo parkho, pasand aaye tabhi paisa.</p>
+</div>
+
+<footer>
+<p><b>Saaf baat:</b> Ye tool sirf report deta hai. Ye tax advice nahi hai, investment advice nahi hai, aur koi tip/signal nahi deta. Charges ka hisaab andaza hai (Zerodha intraday equity daron par) — asal charges tumhare contract note me hote hain. Tax ke liye apne CA se poochho. Trading me paisa doob sakta hai; SEBI ke number upar diye hain.</p>
+<p>Trader Loss-Guard · banaya Abhishek ne · kharch ₹0, data tumhare browser se bahar nahi jaata</p>
+</footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>(n<0?'−₹':'₹')+Math.abs(Math.round(n)).toLocaleString('en-IN');
+
+function parseCSV(text){
+  const lines=text.trim().split(/\r?\n/).filter(l=>l.trim());
+  if(lines.length<2) return [];
+  const split=l=>l.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/).map(s=>s.replace(/^"|"$/g,'').trim());
+  const head=split(lines[0]).map(h=>h.toLowerCase().replace(/[^a-z]/g,''));
+  const find=(...keys)=>{for(const k of keys){const i=head.indexOf(k);if(i>=0)return i;}return -1;};
+  const ci={date:find('tradedate','date','time','datetime','ordertime'),
+    sym:find('symbol','scrip','instrument','stock','tradingsymbol'),
+    type:find('tradetype','type','buysell','transactiontype','side'),
+    qty:find('quantity','qty','shares'),
+    price:find('price','tradeprice','avgprice','rate')};
+  if(ci.sym<0||ci.type<0||ci.qty<0||ci.price<0) return null;
+  const rows=[];
+  for(let i=1;i<lines.length;i++){
+    const c=split(lines[i]);
+    const qty=Math.abs(parseFloat(c[ci.qty])), price=parseFloat(String(c[ci.price]).replace(/[₹,]/g,''));
+    if(!qty||!price) continue;
+    const t=String(c[ci.type]).toLowerCase();
+    const side=(t.startsWith('b')||t==='buy')?'buy':(t.startsWith('s')||t==='sell')?'sell':null;
+    if(!side) continue;
+    let when=ci.date>=0?new Date(c[ci.date].replace(' ','T')):new Date();
+    if(isNaN(when)) when=new Date(c[ci.date]);
+    rows.push({when,sym:c[ci.sym],side,qty,price});
+  }
+  return rows.sort((a,b)=>a.when-b.when);
+}
+
+// Zerodha intraday equity charges ka andaza
+function charges(side,value){
+  const brokerage=Math.min(value*0.0003,20);
+  const stt=side==='sell'?value*0.00025:0;
+  const exch=value*0.0000297, sebi=value*0.000001;
+  const stamp=side==='buy'?value*0.00003:0;
+  const gst=0.18*(brokerage+exch);
+  return brokerage+stt+exch+sebi+stamp+gst;
+}
+
+function analyse(rows){
+  const lots={}; const closed=[]; let totalCharges=0;
+  for(const r of rows){
+    const ch=charges(r.side,r.qty*r.price); totalCharges+=ch;
+    lots[r.sym]=lots[r.sym]||[];
+    let left=r.qty;
+    // opposite lot se FIFO match
+    while(left>0 && lots[r.sym].length && lots[r.sym][0].side!==r.side){
+      const lot=lots[r.sym][0], q=Math.min(left,lot.qty);
+      const gross=(r.side==='sell'? r.price-lot.price : lot.price-r.price)*q;
+      closed.push({sym:r.sym,qty:q,entryTime:lot.when,exitTime:r.when,
+        entryValue:lot.price*q,gross,day:r.when.toISOString().slice(0,10)});
+      lot.qty-=q; left-=q;
+      if(lot.qty===0) lots[r.sym].shift();
+    }
+    if(left>0) lots[r.sym].push({side:r.side,qty:left,price:r.price,when:r.when});
+  }
+  // charges har closed trade par baanto (entry+exit dono order ke hisaab se andaza)
+  const perTrade=closed.length? totalCharges/Math.max(rows.length,1)*2 : 0;
+  closed.forEach(c=>c.net=c.gross-perTrade);
+  // revenge pakad: loss band hone ke 30 min ke andar, usse 1.5x bada naya entry
+  const entries=rows; let revengeLoss=0, revengeCount=0;
+  for(const c of closed){
+    if(c.net>=0) continue;
+    const next=entries.find(e=>e.when>c.exitTime && (e.when-c.exitTime)<=30*60000
+      && e.qty*e.price>1.5*c.entryValue);
+    if(next){ revengeCount++; }
+  }
+  // revenge trade ka nuksan: woh closed trade jiska entry kisi loss ke 30min baad aur bada tha
+  for(const c of closed){
+    const prevLoss=closed.find(p=>p.net<0 && p.exitTime<c.entryTime
+      && (c.entryTime-p.exitTime)<=30*60000 && c.entryValue>1.5*p.entryValue);
+    if(prevLoss && c.net<0) revengeLoss+= -c.net;
+  }
+  const byDay={};
+  closed.forEach(c=>{byDay[c.day]=(byDay[c.day]||0)+c.net;});
+  const gross=closed.reduce((s,c)=>s+c.gross,0);
+  const net=closed.reduce((s,c)=>s+c.net,0);
+  return {closed,totalCharges,gross,net,byDay,revengeCount,revengeLoss,
+    wins:closed.filter(c=>c.net>0).length};
+}
+
+function render(rows,label){
+  const out=$('out');
+  if(!rows||!rows.length){out.innerHTML='<div class="alert">CSV samajh nahi aayi bhai. Zerodha/Groww tradebook CSV dalo — date, symbol, buy/sell, quantity, price wale column chahiye.</div>';return;}
+  const a=analyse(rows), limit=parseFloat($('limit').value)||0;
+  const days=Object.entries(a.byDay).sort();
+  const worst=days.reduce((m,d)=>d[1]<m[1]?d:m,days[0]||['—',0]);
+  const broke=days.filter(d=>limit>0&&d[1]<-limit);
+  const winRate=a.closed.length?Math.round(100*a.wins/a.closed.length):0;
+  let h='<h3>'+label+'</h3><div class="grid">'
+    +'<div class="kpi"><small>Band hue trade</small><b>'+a.closed.length+'</b></div>'
+    +'<div class="kpi"><small>Gross P&L (charges se pehle)</small><b class="'+(a.gross>=0?'pos':'neg')+'">'+fmt(a.gross)+'</b></div>'
+    +'<div class="kpi"><small>Charges ka andaza</small><b class="warn">'+fmt(-a.totalCharges)+'</b></div>'
+    +'<div class="kpi"><small>Asal net P&L</small><b class="'+(a.net>=0?'pos':'neg')+'">'+fmt(a.net)+'</b></div>'
+    +'<div class="kpi"><small>Jeet wale trade</small><b>'+winRate+'%</b></div>'
+    +'<div class="kpi"><small>Revenge/FOMO se gaya</small><b class="neg">'+fmt(-a.revengeLoss)+'</b></div>'
+    +'</div>';
+  if(a.revengeLoss>0) h+='<div class="alert">🔥 <b>Revenge trading pakdi gayi.</b> Loss ke turant baad bada trade lene se <b>'+fmt(a.revengeLoss)+'</b> gaya. Ye woh paisa hai jo strategy se nahi, gusse se gaya.</div>';
+  else h+='<div class="ok">✅ Revenge pattern nahi mila — loss ke turant baad bada trade nahi liya. Ye achhi aadat hai, banaye rakho.</div>';
+  if(broke.length) h+='<div class="alert">⚠️ <b>Daily limit '+broke.length+' din tooti</b> (limit '+fmt(limit)+'): '+broke.map(d=>d[0]+' par '+fmt(d[1])).join(', ')+'. Limit todna matlab us din rukna tha, ruke nahi.</div>';
+  h+='<h3>🗓️ Hafte ki report (seedhi bhasha me)</h3><p>'
+    +'Kul <b>'+a.closed.length+'</b> trade band hue, jeet <b>'+winRate+'%</b> par rahi. '
+    +'Charges se pehle '+(a.gross>=0?'munafa':'nuksan')+' '+fmt(a.gross)+' tha, charges ke baad asal '+(a.net>=0?'munafa':'nuksan')+' <b>'+fmt(a.net)+'</b> raha. '
+    +'Sabse bura din <b>'+worst[0]+'</b> tha ('+fmt(worst[1])+'). '
+    +(a.revengeLoss>0?'Usme se '+fmt(a.revengeLoss)+' sirf revenge/FOMO trades se gaya — pehle ye band karo, strategy baad me.':'Revenge pattern nahi mila, discipline sahi disha me hai.')
+    +'</p>';
+  h+='<table><tr><th>Din</th><th>Net P&L (charges sahit andaza)</th><th>Limit</th></tr>'
+    +days.map(d=>'<tr><td>'+d[0]+'</td><td class="'+(d[1]>=0?'pos':'neg')+'">'+fmt(d[1])+'</td><td>'+(limit>0&&d[1]<-limit?'<span class="neg">⚠️ tooti</span>':'<span class="pos">theek</span>')+'</td></tr>').join('')
+    +'</table><p><small class="note">Charges andaza hain, asal contract note se parkho. Ye report hai, tax/investment advice nahi.</small></p>';
+  out.innerHTML=h;
+}
+
+$('file').addEventListener('change',e=>{
+  const f=e.target.files[0]; if(!f)return;
+  f.text().then(t=>render(parseCSV(t),'📊 Tumhari report — '+f.name));
+});
+$('demo').addEventListener('click',()=>{
+  const d=(day,time)=>'2026-12-'+day+' '+time;
+  const csv=['trade_date,symbol,trade_type,quantity,price',
+    d(15,'09:30')+',RELIANCE,buy,50,2450', d(15,'10:05')+',RELIANCE,sell,50,2430',
+    d(15,'10:12')+',RELIANCE,buy,150,2432', d(15,'11:00')+',RELIANCE,sell,150,2400',
+    d(16,'09:35')+',TCS,buy,40,3900', d(16,'12:00')+',TCS,sell,40,3960',
+    d(17,'09:40')+',INFY,buy,100,1520', d(17,'10:20')+',INFY,sell,100,1505',
+    d(17,'10:25')+',INFY,buy,300,1506', d(17,'13:00')+',INFY,sell,300,1480',
+    d(18,'09:45')+',SBIN,buy,200,780', d(18,'14:00')+',SBIN,sell,200,795',
+    d(19,'09:30')+',HDFCBANK,buy,60,1680', d(19,'11:30')+',HDFCBANK,sell,60,1665'
+  ].join('\n');
+  render(parseCSV(csv),'📊 Demo report (nakli data, asal hisaab parkhne ke liye)');
+});
+</script>
+</body>
+</html>
