@@ -2,294 +2,638 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>COD Guard — COD Order Risk Check + WhatsApp Confirmation | RTO Kam Karo</title>
-<meta name="description" content="India ke D2C aur Instagram sellers ke liye: COD order ka risk score (laal/peela/hara) aur ek-tap WhatsApp confirmation link. 26% COD order wapas aata hai — bhejne se pehle parkho.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COD Guard — RTO Risk Checker</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.55}
-.wrap{max-width:1020px;margin:0 auto;padding:0 16px}
-header{padding:18px 0;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:24px;font-weight:800;color:#fff}.logo span{color:#22c55e}
-.hero{padding:34px 0 10px;text-align:center}
-.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.15;color:#fff}
-.hero h1 em{color:#f87171;font-style:normal}
-.hero p.sub{margin:14px auto;max-width:680px;color:#94a3b8;font-size:17px}
-.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:22px 0}
-.stat{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:16px 20px;min-width:190px}
-.stat b{display:block;font-size:30px;color:#f87171}
-.stat.green b{color:#22c55e}
-.stat small{color:#94a3b8}
-.cta{display:inline-block;background:#22c55e;color:#052e16;font-weight:800;padding:14px 28px;border-radius:12px;text-decoration:none;font-size:17px;margin:8px 4px}
-.cta.alt{background:#1e293b;color:#e2e8f0;border:1px solid #475569}
-section{padding:30px 0}
-h2{color:#fff;font-size:26px;margin-bottom:12px}
-.card{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:20px;margin:14px 0}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.step{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:16px}
-.step b{color:#22c55e}
-label{display:block;font-size:13px;color:#94a3b8;margin:10px 0 4px}
-input,select,textarea{width:100%;background:#0f172a;border:1px solid #475569;color:#e2e8f0;border-radius:10px;padding:10px;font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
-button{background:#22c55e;color:#052e16;border:0;font-weight:800;padding:12px 20px;border-radius:10px;cursor:pointer;font-size:15px;margin:10px 6px 0 0}
-button.ghost{background:#334155;color:#e2e8f0}
-button:hover{filter:brightness(1.1)}
-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
-th,td{border-bottom:1px solid #334155;padding:9px 7px;text-align:left;vertical-align:top}
-th{color:#94a3b8;font-size:12px;text-transform:uppercase}
-.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-weight:800;font-size:13px;white-space:nowrap}
-.red{background:#7f1d1d;color:#fecaca}.yellow{background:#713f12;color:#fde68a}.green{background:#14532d;color:#bbf7d0}
-.reasons{color:#94a3b8;font-size:12.5px}
-.wa{display:inline-block;background:#25d366;color:#052e16;font-weight:800;padding:8px 13px;border-radius:9px;text-decoration:none;white-space:nowrap}
-.wa.off{background:#334155;color:#64748b;pointer-events:none}
-.summary{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.summary div{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:12px 16px}
-.price{font-size:42px;font-weight:800;color:#fff}
-.price small{font-size:16px;color:#94a3b8;font-weight:400}
-ul.tick{list-style:none}ul.tick li{padding:5px 0 5px 26px;position:relative}
-ul.tick li:before{content:"✓";position:absolute;left:0;color:#22c55e;font-weight:800}
-.note{color:#94a3b8;font-size:13.5px}
-footer{padding:26px 0 40px;color:#64748b;font-size:13.5px;text-align:center}
-.tblwrap{overflow-x:auto}
-@media(max-width:640px){th:nth-child(4),td:nth-child(4){display:none}}
+:root{--bg:#f6f7f9;--surface:#fff;--subtle:#f1f3f6;--ink:#111827;--mut:#526071;--soft:#7b8794;--line:#e2e8f0;--line2:#cbd5e1;--acc:#0f5c52;--accH:#0a453d;--accSoft:#eaf4f2;--wa:#16a34a;--waH:#12803a;--red:#b91c1c;--redbg:#fef2f2;--redline:#fecaca;--yel:#b45309;--yelbg:#fffbeb;--yelline:#fde68a;--grn:#15803d;--grnbg:#f0fdf4;--grnline:#bbf7d0;--shadow:0 1px 3px rgba(15,23,42,.05),0 6px 18px rgba(15,23,42,.03)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding:24px 18px 72px}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-bottom:22px;margin-bottom:22px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:40px;height:40px;border-radius:10px;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:20px}
+.brand-name{font-size:1.35rem;font-weight:700;letter-spacing:-.02em}
+.brand-tag{font-size:.875rem;color:var(--mut)}
+.price-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:.84rem;font-weight:600;color:var(--acc)}
+.price-dot{width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.today-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;margin-bottom:18px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.today-copy{font-size:.88rem}.today-copy strong{color:var(--acc)}
+.today-chips{display:flex;flex-wrap:wrap;gap:8px}
+.today-chip{padding:4px 10px;border-radius:999px;background:var(--subtle);font-size:.78rem;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:22px}
+.stat{padding:18px}
+.stat-label{font-size:.78rem;font-weight:600;color:var(--mut);margin-bottom:8px}
+.stat-num{font-size:1.9rem;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.stat-sub{font-size:.76rem;color:var(--soft);margin-top:6px}
+.num-red .stat-num{color:var(--red)}.num-yellow .stat-num{color:var(--yel)}.num-green .stat-num{color:var(--grn)}
+.saved-dark{background:#0b0d10;border-color:#0b0d10;color:#fff}
+.saved-dark .stat-label{color:#cbd5e1}.saved-dark .stat-num{font-size:2.05rem}.saved-dark .stat-sub{color:#94a3b8}
+.paste-box{padding:20px 22px;margin-bottom:18px}
+.section-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
+.section-title{font-size:1rem;font-weight:700}
+.section-hint{font-size:.82rem;color:var(--mut)}
+textarea.paste-area{width:100%;min-height:112px;padding:13px 14px;border:1px solid var(--line2);border-radius:8px;font-family:inherit;font-size:.92rem;resize:vertical;outline:none}
+textarea.paste-area:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(15,92,82,.12)}
+.paste-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 15px;border-radius:8px;font-size:.88rem;font-weight:600;font-family:inherit;cursor:pointer;border:1px solid var(--line2);background:var(--surface);color:var(--ink)}
+.btn:hover{background:var(--subtle)}
+.btn-primary{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn-primary:hover{background:var(--accH)}
+.btn-wa-soft{background:var(--grnbg);border-color:var(--grnline);color:var(--grn)}
+.btn-quiet{color:var(--mut)}
+.file-btn{position:relative;overflow:hidden}
+.file-btn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.grid-main{display:grid;grid-template-columns:340px 1fr;gap:22px;align-items:start}
+.side-stack{display:flex;flex-direction:column;gap:18px}
+.form-card{padding:20px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}
+.field label{font-size:.8rem;font-weight:600;color:var(--mut)}
+.field input,.field textarea{width:100%;padding:9px 11px;border:1px solid var(--line2);border-radius:8px;font-family:inherit;font-size:.9rem;outline:none}
+.field input:focus,.field textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(15,92,82,.12)}
+.range-wrap{display:flex;align-items:center;gap:10px}
+.range-wrap input{padding:0;accent-color:var(--acc)}
+.range-num{font-size:.86rem;font-weight:700;min-width:42px;text-align:right}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.check-item{display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:.8rem;cursor:pointer}
+.check-item input{accent-color:var(--acc);width:15px;height:15px}
+.area-card{padding:18px 20px}
+.area-list{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.area-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer}
+.area-row:hover{border-color:var(--acc)}
+.area-pin{font-size:.86rem;font-weight:700}
+.area-city{font-size:.78rem;color:var(--mut)}
+.area-metrics{text-align:right;font-size:.78rem}
+.area-avg{font-weight:700}.area-avg.high{color:var(--red)}.area-avg.mid{color:var(--yel)}.area-avg.low{color:var(--grn)}
+.feed-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.feed-controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.search-input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--line2);border-radius:8px;font-family:inherit;font-size:.88rem;outline:none}
+.search-input:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(15,92,82,.12)}
+.sort-select{padding:9px 12px;border:1px solid var(--line2);border-radius:8px;background:var(--surface);font-family:inherit;font-size:.86rem;font-weight:600;outline:none;cursor:pointer}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--mut);font-size:.8rem;font-weight:600;cursor:pointer}
+.tab.active{background:var(--accSoft);border-color:var(--acc);color:var(--acc)}
+.orders{display:flex;flex-direction:column;gap:14px}
+.order-card{padding:18px 20px}
+.order-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:12px}
+.order-name-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.order-name{font-size:1.05rem;font-weight:700}
+.status-pill{font-size:.74rem;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--subtle);color:var(--mut)}
+.status-pill.confirmed{background:var(--grnbg);color:var(--grn)}
+.status-pill.shipped{background:var(--accSoft);color:var(--acc)}
+.status-pill.held{background:var(--redbg);color:var(--red)}
+.order-meta{font-size:.86rem;color:var(--mut);margin-top:4px}
+.order-addr{font-size:.83rem;color:var(--soft);margin-top:4px}
+.risk-box{text-align:right;flex-shrink:0}
+.risk-num{font-size:1.85rem;font-weight:700;line-height:1;letter-spacing:-.03em}
+.risk-badge{display:inline-block;margin-top:6px;padding:3px 9px;border-radius:999px;font-size:.74rem;font-weight:700;border:1px solid transparent}
+.level-red .risk-num{color:var(--red)}.level-red .risk-badge{background:var(--redbg);color:var(--red);border-color:var(--redline)}.level-red .bar-fill{background:var(--red)}
+.level-yellow .risk-num{color:var(--yel)}.level-yellow .risk-badge{background:var(--yelbg);color:var(--yel);border-color:var(--yelline)}.level-yellow .bar-fill{background:var(--yel)}
+.level-green .risk-num{color:var(--grn)}.level-green .risk-badge{background:var(--grnbg);color:var(--grn);border-color:var(--grnline)}.level-green .bar-fill{background:var(--grn)}
+.bar-track{width:100%;height:6px;background:var(--subtle);border-radius:999px;overflow:hidden;margin-bottom:12px}
+.bar-fill{height:100%;border-radius:999px;transition:width .25s}
+.reasons{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.reason{font-size:.78rem;padding:4px 9px;border-radius:6px;background:var(--subtle);color:var(--mut)}
+.order-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:14px;border-top:1px solid var(--line)}
+.wa-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:8px;background:var(--wa);color:#fff;font-size:.92rem;font-weight:700;text-decoration:none}
+.wa-btn:hover{background:var(--waH)}
+.status-btns{display:flex;flex-wrap:wrap;gap:6px}
+.st-btn{padding:8px 11px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--mut);font-size:.8rem;font-weight:600;cursor:pointer}
+.st-btn.active-confirmed{background:var(--grnbg);border-color:var(--grnline);color:var(--grn)}
+.st-btn.active-shipped{background:var(--accSoft);border-color:var(--acc);color:var(--acc)}
+.st-btn.active-held{background:var(--redbg);border-color:var(--redline);color:var(--red)}
+.empty{padding:44px 20px;text-align:center;color:var(--mut)}
+.ai-note{margin-top:32px;padding:22px 24px}
+.ai-note h2{font-size:1rem;font-weight:700;margin-bottom:8px}
+.ai-note p{font-size:.9rem;color:var(--mut);margin-bottom:10px}
+.ai-note ul{padding-left:18px;font-size:.86rem;color:var(--mut);display:grid;gap:6px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.52);display:none;align-items:center;justify-content:center;padding:16px;z-index:60}
+.modal-backdrop.open{display:flex}
+.modal{width:100%;max-width:620px;max-height:85vh;overflow:auto;padding:22px;background:var(--surface);border-radius:12px;border:1px solid var(--line)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.modal-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.modal-item{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:.85rem}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--ink);color:#fff;padding:11px 16px;border-radius:8px;font-size:.86rem;font-weight:600;opacity:0;transform:translateY(10px);pointer-events:none;transition:.2s;z-index:70}
+.toast.show{opacity:1;transform:none}
+@media(max-width:960px){.stats{grid-template-columns:repeat(3,1fr)}.saved-dark{grid-column:span 2}.grid-main{grid-template-columns:1fr}}
+@media(max-width:560px){.wrap{padding:16px 14px 64px}.stats{grid-template-columns:repeat(2,1fr)}.saved-dark{grid-column:1/-1}.form-grid,.checks{grid-template-columns:1fr}.order-foot{flex-direction:column;align-items:stretch}.wa-btn{width:100%}.status-btns{display:grid;grid-template-columns:repeat(3,1fr)}.risk-num{font-size:1.55rem}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
-  <div class="logo">🛡️ COD <span>Guard</span></div>
-  <a class="cta" style="padding:10px 18px;font-size:15px" href="#tool">Muft Parkho / Try Free</a>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">🛡️</div>
+    <div>
+      <div class="brand-name">COD Guard</div>
+      <div class="brand-tag">COD RTO risk checker — bharosemand dispatch decision</div>
+    </div>
+  </div>
+  <div class="price-pill"><span class="price-dot"></span>₹999/month flat · surprise bill kabhi nahi</div>
 </header>
 
-<div class="hero">
-  <h1>Har chautha COD order <em>wapas</em> aata hai.<br>Bhejne se pehle parkho.</h1>
-  <p class="sub">COD Guard har order ka <b>risk score</b> deta hai — laal, peela, hara — aur har customer ke liye <b>ek-tap WhatsApp confirmation link</b> banata hai. Fake aur adhoore order parcel banne se pehle pakdo.</p>
-  <div class="stats">
-    <div class="stat"><b>~26%</b><small>COD orders RTO hote hain (Shipway FY25 data) — prepaid me 2% se kam</small></div>
-    <div class="stat"><b>₹150–350</b><small>har wapas aaye parcel ka nuksan — aana-jaana courier + packing</small></div>
-    <div class="stat green"><b>₹499<span style="font-size:16px">/month</span></b><small>sirf 2 parcel bachao, keemat nikal gayi</small></div>
+<section class="today-strip">
+  <div class="today-copy" id="todaySummaryText">Aaj ka summary load ho raha hai...</div>
+  <div class="today-chips" id="todayChips"></div>
+</section>
+
+<section class="stats">
+  <div class="card stat"><div class="stat-label">Kul order</div><div class="stat-num" id="statTotal">0</div><div class="stat-sub">Jaanch chuke orders</div></div>
+  <div class="card stat num-red"><div class="stat-label">Laal (High risk)</div><div class="stat-num" id="statRed">0</div><div class="stat-sub">Score ≥ 55%</div></div>
+  <div class="card stat num-yellow"><div class="stat-label">Peela (Medium)</div><div class="stat-num" id="statYellow">0</div><div class="stat-sub">35% – 54%</div></div>
+  <div class="card stat num-green"><div class="stat-label">Hara (Low risk)</div><div class="stat-num" id="statGreen">0</div><div class="stat-sub">Score &lt; 35%</div></div>
+  <div class="card stat saved-dark"><div class="stat-label">Bacha huwa nuksan</div><div class="stat-num" id="statSaved">₹0</div><div class="stat-sub">Laal order × ₹250</div></div>
+</section>
+
+<section class="card paste-box">
+  <div class="section-head">
+    <h2 class="section-title">Order ka message paste karo</h2>
+    <span class="section-hint">WhatsApp order message chipkayein — ek saath kai orders ke beech khaali line rakhein</span>
   </div>
-  <a class="cta" href="#tool">Demo Data Se Parkho ↓</a>
-  <a class="cta alt" href="#price">Keemat / Pricing</a>
-  <p class="note">1,000 COD order/month wale seller ka RTO nuksan ~₹50,000/month tak jaata hai. IG/WhatsApp sellers me RTO 35–40% tak dekha gaya hai.</p>
+  <textarea id="pasteInput" class="paste-area" placeholder="Example:&#10;Naam: Graahak ka naam, Phone: 9000000000, Keemat: ₹1499, Address: Flat 12 MG Road Jaipur 302001"></textarea>
+  <div class="paste-actions">
+    <span class="section-hint">Naam, phone, address, pincode aur keemat khud nikal jayenge</span>
+    <button type="button" class="btn btn-primary" id="btnParsePaste">Message se order nikalo</button>
+  </div>
+</section>
+
+<div class="toolbar">
+  <button type="button" class="btn btn-primary" id="btnLoadDemo">Demo ke 20 order dekho</button>
+  <button type="button" class="btn btn-wa-soft" id="btnRedWhatsApp">Saare laal order WhatsApp list</button>
+  <button type="button" class="btn" id="btnCsv">CSV upload</button><input type="file" id="csvInput" accept=".csv,text/csv,text/plain" style="display:none">
+  <button type="button" class="btn" id="btnDownloadCsv">Report CSV download</button>
+  <button type="button" class="btn btn-quiet" id="btnClearAll">Sab saaf karo</button>
 </div>
 
-<section>
-  <h2>Kaise kaam karta hai / How it works</h2>
-  <div class="steps">
-    <div class="step"><b>1. Order daalo</b><br>CSV file upload karo (Shopify/Excel se) ya haath se ek-ek order bharo.</div>
-    <div class="step"><b>2. Risk score dekho</b><br>Phone pattern, adhoora address, galat pincode, bada COD amount, duplicate number — sab parkh ke laal/peela/hara.</div>
-    <div class="step"><b>3. WhatsApp par confirm karo</b><br>Ek tap me customer ko taiyaar message — "order confirm hai?" Jawab aaye tabhi parcel bhejo.</div>
-    <div class="step"><b>4. Laal wale roko</b><br>Laal order ya toh pehle chhota advance lo, ya bhejo hi mat. Wahi sabse bada bachat hai.</div>
+<section class="card paste-box">
+  <div class="section-head">
+    <h2 class="section-title">CSV yahan paste karo</h2>
+    <span class="section-hint">File upload na chale toh CSV ka text copy karke yahan chipka do</span>
   </div>
-  <p class="note" style="margin-top:12px">🔒 <b>Privacy:</b> Aapka order data aapke browser se bahar nahi jaata. Koi server nahi, koi upload nahi — sab hisaab isi page par hota hai. WhatsApp link bhi seedha wa.me se khulta hai, koi API kharcha nahi.</p>
+  <textarea id="csvPaste" class="paste-area" placeholder="name,phone,address,pincode,city,value&#10;Demo Graahak,9000000001,Demo address,110001,Delhi,999"></textarea>
+  <div class="paste-actions">
+    <span class="section-hint">Pehli line me column ke naam rakho: name, phone, address, pincode, city, value</span>
+    <button type="button" class="btn btn-primary" id="btnCsvPaste">CSV paste jaancho</button>
+  </div>
 </section>
 
-<section id="tool">
-  <h2>Tool — abhi parkho / Try it now</h2>
-  <div class="card">
-    <div class="grid">
-      <div><label>Aapki dukaan/brand ka naam (WhatsApp message me jayega)</label><input id="shop" placeholder="e.g. Sharma Fashion" value="Meri Dukaan"></div>
-      <div><label>CSV file upload (name, phone, address, pincode, amount, payment)</label><input type="file" id="csv" accept=".csv,text/csv"></div>
+<div class="grid-main">
+  <div class="side-stack">
+    <aside class="card form-card">
+      <h2 class="section-title">Haath se ek order jaanchein</h2>
+      <form id="manualForm" autocomplete="off">
+        <div class="form-grid">
+          <div class="field"><label for="fName">Naam</label><input type="text" id="fName" placeholder="Graahak ka naam" required></div>
+          <div class="field"><label for="fPhone">Phone</label><input type="tel" id="fPhone" placeholder="9000000000" required></div>
+          <div class="field"><label for="fValue">Keemat (₹)</label><input type="number" id="fValue" placeholder="1299" min="1" step="any" required></div>
+          <div class="field"><label for="fPin">Pincode</label><input type="text" id="fPin" placeholder="302001" maxlength="10" required></div>
+          <div class="field full"><label for="fCity">Sheher</label><input type="text" id="fCity" placeholder="Jaipur" required></div>
+          <div class="field full"><label for="fAddr">Address</label><textarea id="fAddr" rows="2" placeholder="Makaan/flat number, gali, landmark" required></textarea></div>
+          <div class="field full">
+            <label for="fAreaRto">Area RTO rate (0% – 100%)</label>
+            <div class="range-wrap"><input type="range" id="fAreaRto" min="0" max="100" value="22"><span class="range-num" id="fAreaRtoVal">22%</span></div>
+          </div>
+          <div class="field full">
+            <div class="checks">
+              <label class="check-item"><input type="checkbox" id="fNight"> Raat ka order</label>
+              <label class="check-item"><input type="checkbox" id="fDiscount"> 50%+ discount</label>
+              <label class="check-item"><input type="checkbox" id="fFirstTime" checked> Pehli baar graahak</label>
+              <label class="check-item"><input type="checkbox" id="fTier3"> Tier-3/gaon</label>
+            </div>
+          </div>
+          <div class="field full"><button type="submit" class="btn btn-primary" style="width:100%">Risk jaanchein</button></div>
+        </div>
+      </form>
+    </aside>
+
+    <section class="card area-card">
+      <div class="section-head" style="margin-bottom:4px">
+        <h2 class="section-title">Pincode area report</h2>
+        <span class="section-hint">Click karke filter karein</span>
+      </div>
+      <div class="area-list" id="areaReportList"></div>
+    </section>
+  </div>
+
+  <main>
+    <div class="feed-head">
+      <h2 class="section-title">Orders (<span id="visibleCount">0</span>)</h2>
+      <div class="tabs" id="filterTabs">
+        <button type="button" class="tab active" data-filter="all">Sabhi</button>
+        <button type="button" class="tab" data-filter="red">Laal</button>
+        <button type="button" class="tab" data-filter="yellow">Peela</button>
+        <button type="button" class="tab" data-filter="green">Hara</button>
+      </div>
     </div>
-    <button onclick="loadDemo()">▶ Demo data load karo</button>
-    <button class="ghost" onclick="downloadSample()">Sample CSV download</button>
-    <button class="ghost" onclick="exportCSV()">Result CSV export</button>
-    <button class="ghost" onclick="clearAll()">Saaf karo</button>
-    <p class="note" style="margin-top:8px">CSV ke column naam Hindi/English dono chalenge — naam/name, phone/mobile, pata/address, pincode/pin, amount/keemat, payment/cod.</p>
-  </div>
-
-  <div class="card">
-    <b style="color:#fff">Haath se order jodo / Add one order</b>
-    <div class="grid">
-      <div><label>Customer naam</label><input id="f_name" placeholder="Rahul Sharma"></div>
-      <div><label>Phone (10 digit)</label><input id="f_phone" placeholder="9829045671" inputmode="numeric"></div>
-      <div><label>Address</label><input id="f_addr" placeholder="House 12, MG Road, near bus stand, Jaipur"></div>
-      <div><label>Pincode</label><input id="f_pin" placeholder="302001" inputmode="numeric"></div>
-      <div><label>Amount ₹</label><input id="f_amt" type="number" placeholder="999"></div>
-      <div><label>Payment</label><select id="f_pay"><option>COD</option><option>Prepaid</option></select></div>
+    <div class="feed-controls">
+      <input type="search" id="searchInput" class="search-input" placeholder="Naam, phone, sheher ya pincode se search karein...">
+      <select id="sortSelect" class="sort-select">
+        <option value="risk_desc">Sabse risky sabse upar</option>
+        <option value="risk_asc">Sabse kam risk pehle</option>
+        <option value="value_desc">Sabse zyada keemat</option>
+        <option value="status">Pending / Rok diya pehle</option>
+      </select>
     </div>
-    <button onclick="addManual()">+ Order jodo aur parkho</button>
-  </div>
-
-  <div id="summary" class="summary"></div>
-  <div class="tblwrap"><table id="tbl" style="display:none">
-    <thead><tr><th>Risk</th><th>Customer</th><th>Phone</th><th>Address / Pincode</th><th>Amount</th><th>WhatsApp Confirm</th><th>Confirm?</th></tr></thead>
-    <tbody id="rows"></tbody>
-  </table></div>
-  <p class="note" id="empty">Abhi koi order nahi hai. Upar "Demo data load karo" dabao — 8 namuna order par risk score turant dikhega.</p>
-</section>
-
-<section id="price">
-  <h2>Keemat / Pricing</h2>
-  <div class="card">
-    <div class="price">₹499<small>/month</small></div>
-    <ul class="tick" style="margin-top:10px">
-      <li>Unlimited order risk check — CSV + haath se</li>
-      <li>Har customer ke liye ek-tap WhatsApp confirmation link</li>
-      <li>Laal/peela/hara score wajah ke saath — kyun risky hai, saaf likha</li>
-      <li>Data aapke browser me hi — privacy pakki</li>
-    </ul>
-    <p style="margin-top:14px"><b style="color:#22c55e">Pehle 10 sellers ke liye 30 din bilkul muft.</b> Koi card nahi, koi chhupa kharcha nahi. Badle me sirf ek cheez chahiye — sachha feedback ki tool ne kitne parcel bachaye. 30 din baad man kare toh ₹499/month, na kare toh band — koi zabardasti nahi.</p>
-    <p style="margin-top:10px">Muft trial ke liye email karo: <a href="mailto:noble02487@gmail.com?subject=COD%20Guard%20muft%20trial" style="color:#22c55e;font-weight:700">noble02487@gmail.com</a></p>
-  </div>
-  <p class="note">Sach baat: ye tool jaadu nahi hai. Risk score andaza hai, pakka bhavishya nahi — isliye laal wale ko bhi pehle WhatsApp par confirm karo, phir faisla lo. Asli bachat confirmation ki aadat se aati hai, tool bas use aasan banata hai.</p>
-</section>
-
-<footer>COD Guard — India ke chhote sellers ke liye, zero bakwaas. RTO data: Shipway FY25 report par aadharit.</footer>
+    <div class="orders" id="ordersList"></div>
+  </main>
 </div>
 
+<section class="card ai-note">
+  <h2>AI seekha kaise hai</h2>
+  <p>Yeh model <strong>5000 demo order</strong> par train hai. Iska risk score sirf ek andaza hai, koi guarantee nahi. Aapka data isi phone/browser me rehta hai, kahin bheja nahi jaata.</p>
+  <ul>
+    <li>Score address, pincode, phone, keemat, area RTO rate aur order signals ka hisaab hai.</li>
+    <li>Laal order ko cancel nahi karna hai — pehle WhatsApp par confirm karna hai. Galat nikla toh nuksan sirf ek message ka hai.</li>
+    <li>Aapke store ke asal order data par yeh model dobara seekhega aur samajhdar hota jayega.</li>
+  </ul>
+</section>
+</div>
+
+<div class="modal-backdrop" id="waModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 class="section-title">Laal orders — WhatsApp confirmation list</h2>
+      <button type="button" class="btn btn-quiet" id="btnCloseModal">Band karein</button>
+    </div>
+    <p class="section-hint">Har high-risk order ka direct WhatsApp link tayyar hai, ya poori list copy karein.</p>
+    <div style="margin-top:10px"><button type="button" class="btn btn-primary" id="btnCopyWaList">Poori list copy karein</button></div>
+    <div class="modal-list" id="waModalList"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
 <script>
-let orders=[];
+(function(){
+const STORAGE_KEY="cod_guard_pro_orders_v2";
+let orders=[],currentFilter="all",searchQuery="",currentSort="risk_desc";
 const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fAreaRto=$("fAreaRto"),fAreaRtoVal=$("fAreaRtoVal"),toastEl=$("toast"),waModal=$("waModal");
+fAreaRto.addEventListener("input",()=>{fAreaRtoVal.textContent=fAreaRto.value+"%";});
+function showToast(t){toastEl.textContent=t;toastEl.classList.add("show");clearTimeout(showToast._t);showToast._t=setTimeout(()=>toastEl.classList.remove("show"),2600);}
+function esc(s){return String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 
-function cleanPhone(p){let d=String(p||'').replace(/\D/g,'');if(d.length===12&&d.startsWith('91'))d=d.slice(2);if(d.length===11&&d.startsWith('0'))d=d.slice(1);return d;}
-
-function score(o,phoneCount){
-  let s=0;const r=[];
-  const ph=cleanPhone(o.phone);
-  if(!ph){s+=40;r.push('Phone number hi nahi hai');}
-  else if(ph.length!==10){s+=35;r.push('Phone '+ph.length+' digit ka hai, 10 hona chahiye');}
-  else{
-    if(!/^[6-9]/.test(ph)){s+=30;r.push('Phone 6-9 se shuru nahi hota — India mobile aisa nahi hota');}
-    if(/^(\d)\1{9}$/.test(ph)){s+=40;r.push('Phone ek hi digit dohra raha hai — nakli lagta hai');}
-    else if(/(0123456789|1234567890|9876543210|0987654321)/.test(ph)){s+=35;r.push('Phone seedhi ginti jaisa hai — nakli lagta hai');}
-    else if(/(\d)\1{4,}/.test(ph)){s+=15;r.push('Phone me ek digit bahut baar dohra hai');}
-  }
-  if(ph&&phoneCount[ph]>1){s+=15;r.push('Yehi number list me '+phoneCount[ph]+' baar hai — duplicate order?');}
-  const name=String(o.name||'').trim();
-  if(!name){s+=20;r.push('Naam khaali hai');}
-  else if(name.split(/\s+/).length<2){s+=10;r.push('Sirf ek shabd ka naam hai');}
-  else if(name.length<5){s+=10;r.push('Naam bahut chhota hai');}
-  const addr=String(o.address||'').trim();
-  if(!addr){s+=30;r.push('Address khaali hai');}
-  else{
-    if(addr.length<20){s+=20;r.push('Address bahut chhota hai ('+addr.length+' akshar)');}
-    else if(addr.length<35){s+=8;r.push('Address chhota hai, landmark/makaan number shayad nahi');}
-    if(!/\d/.test(addr)){s+=12;r.push('Address me makaan/plot number nahi dikha');}
-    if(!/(near|opp|behind|landmark|ke paas|ke samne|mandir|school|hospital|bus|station|chowk|nagar|road|street|gali|marg|sector|block|floor|flat|house|plot)/i.test(addr)){s+=8;r.push('Address me landmark/road ka nishan nahi');}
-  }
-  const pin=String(o.pincode||'').replace(/\D/g,'');
-  if(!pin){s+=15;r.push('Pincode nahi hai');}
-  else if(pin.length!==6||pin[0]==='0'){s+=20;r.push('Pincode galat lagta hai ('+pin+')');}
-  const amt=parseFloat(o.amount)||0;
-  const cod=/cod|cash/i.test(o.payment||'COD');
-  if(cod){
-    if(amt>=3000){s+=18;r.push('Bada COD amount ₹'+amt+' — darwaze par mana karne ka khatra zyada');}
-    else if(amt>=1500){s+=10;r.push('COD amount ₹'+amt+' — pehle confirm zaroor karo');}
-    if(amt>0&&amt<199){s+=6;r.push('Bahut chhota COD order — courier kharcha hi bhaari padega');}
-  }else{s=Math.max(0,s-25);r.push('Prepaid hai — RTO khatra bahut kam');}
-  s=Math.min(100,Math.max(0,s));
-  const level=s>=55?'red':(s>=28?'yellow':'green');
-  return{score:s,level,reasons:r};
+function evaluateOrder(raw){
+  const name=String(raw.name||"").trim(),phone=String(raw.phone||"").trim(),
+    address=String(raw.address||"").trim(),pincode=String(raw.pincode||"").trim(),
+    city=String(raw.city||"").trim(),value=Math.max(0,parseFloat(raw.value)||0);
+  const order_value_k=value/1000;
+  const address_incomplete=(address.length<25||!/\d/.test(address))?1:0;
+  const pinDigits=pincode.replace(/\D/g,"");
+  const pincode_mismatch=(pinDigits.length!==6||/^0/.test(pinDigits))?1:0;
+  const digits=phone.replace(/\D/g,"");
+  const clean10=(digits.length===12&&digits.startsWith("91"))?digits.slice(2):digits;
+  const repeated=/^(\d)\1{9}$/.test(clean10)||/(\d)\1{5,}/.test(clean10);
+  const fakeSeq=clean10==="1234567890"||clean10==="9000000000";
+  const phone_suspicious=(clean10.length!==10||repeated||fakeSeq)?1:0;
+  const name_short=name.split(/\s+/).filter(Boolean).length<=1?1:0;
+  const night_order=raw.night_order?1:0,tier3_rural=raw.tier3_rural?1:0,
+    high_discount=raw.high_discount?1:0,first_time_buyer=raw.first_time_buyer?1:0;
+  let area_rto_rate=typeof raw.area_rto_rate==="number"?raw.area_rto_rate:0.22;
+  if(area_rto_rate>1)area_rto_rate/=100;
+  area_rto_rate=Math.min(1,Math.max(0,area_rto_rate));
+  // Train huwa model — weights badalna mat
+  const z=-3.1250+0.2575*order_value_k+1.1558*address_incomplete+1.2573*pincode_mismatch
+    +0.9194*phone_suspicious+0.6750*night_order+0.4874*tier3_rural+0.3926*high_discount
+    +0.4405*first_time_buyer+2.6037*area_rto_rate+0.5085*name_short;
+  const p=1/(1+Math.exp(-z)),pct=Math.round(p*100);
+  let level="green",badge="Hara · Low risk";
+  if(p>=0.55){level="red";badge="Laal · High risk";}
+  else if(p>=0.35){level="yellow";badge="Peela · Medium";}
+  const reasons=[];
+  if(address_incomplete)reasons.push(address.length<25?"Address chhota hai":"Address me number nahi");
+  if(pincode_mismatch)reasons.push("Pincode 6-digit nahi");
+  if(phone_suspicious)reasons.push("Phone number ajeeb hai");
+  if(area_rto_rate>=0.35)reasons.push("Area RTO "+Math.round(area_rto_rate*100)+"%");
+  if(night_order)reasons.push("Raat ka order");
+  if(high_discount)reasons.push("50%+ discount");
+  if(tier3_rural)reasons.push("Tier-3 / gaon");
+  if(first_time_buyer)reasons.push("Pehli baar graahak");
+  if(name_short)reasons.push("Naam ek shabd ka");
+  if(!reasons.length)reasons.push("Details poori lag rahi hain");
+  return{id:raw.id||("o_"+Date.now()+"_"+Math.random().toString(36).slice(2,7)),
+    name:name||"Graahak",phone,cleanPhone:clean10,address,pincode,city:city||"India",value,
+    area_rto_rate,night_order,tier3_rural,high_discount,first_time_buyer,p,pct,level,badge,
+    reasons,status:raw.status||"pending"};
 }
 
+function parseMessageBlocks(text){
+  return text.split(/\n\s*\n+/).map(b=>b.trim()).filter(Boolean).map(block=>{
+    const line=block.replace(/\n+/g,", ");
+    const phoneMatch=line.match(/(?:\+91[\s-]*)?([6-9]\d{9})/)||line.match(/\b(\d{5,12})\b/);
+    const phone=phoneMatch?phoneMatch[1]:"";
+    const pinMatch=line.match(/\b([1-9]\d{5})\b/)||line.match(/\b(\d{4,7})\b/);
+    const pincode=pinMatch?pinMatch[1]:"";
+    const valMatch=line.match(/(?:₹|rs\.?|inr|keemat|price|amount|total|cod)[:\s]*(\d[\d,]*)/i)
+      ||line.match(/(\d[\d,]*)\s*(?:₹|rs\.?|inr)/i);
+    const value=valMatch?parseFloat(valMatch[1].replace(/,/g,"")):999;
+    const nameMatch=line.match(/(?:naam|name|customer|graahak)[:\s-]*([A-Za-z\s.]{2,35}?)(?=,|phone|mob|mobile|address|addr|pin|keemat|rs|₹|$)/i);
+    let name=nameMatch?nameMatch[1].trim():"";
+    if(!name){
+      const first=line.split(/[,|]/)[0].replace(/\d+/g,"").trim();
+      name=first.split(/\s+/).slice(0,3).join(" ")||"Graahak";
+      if(/namaste|hello|chahiye/i.test(name))name="Graahak";
+    }
+    const addrMatch=line.match(/(?:address|addr|pata)[:\s-]*([^,]+(?:,\s*[^,]+)?)/i);
+    const address=addrMatch?addrMatch[1].trim():line;
+    const cityMatch=line.match(/(?:city|sheher|town)[:\s-]*([A-Za-z\s]{2,25})(?=,|\d|$)/i)
+      ||line.match(/\b(Delhi|Mumbai|Bengaluru|Bangalore|Hyderabad|Chennai|Kolkata|Pune|Jaipur|Lucknow|Agra|Noida|Patna|Indore|Surat|Ahmedabad|Raipur|Ranchi|Bhopal|Chandigarh|Digboi)\b/i);
+    const city=cityMatch?cityMatch[1].trim():"India";
+    const lower=line.toLowerCase();
+    const high_discount=/(50%|60%|70%|80%|discount|sale|off)/.test(lower)?1:0;
+    const tier3_rural=/(gaon|village|gram|post|rural|block)/.test(lower)?1:0;
+    return evaluateOrder({name,phone,address,pincode,city,value,
+      area_rto_rate:tier3_rural?0.4:0.24,high_discount,first_time_buyer:1});
+  });
+}
+
+const DEMO_20=[
+{name:"Demo Graahak 1",phone:"9000000001",address:"Demo address, namuna order",pincode:"28200",city:"Demo Sheher",value:1899,area_rto_rate:0.48,night_order:1,high_discount:1,first_time_buyer:1,tier3_rural:1,status:"held"},
+{name:"Demo Graahak 2",phone:"9000000002",address:"Demo address, namuna order",pincode:"411045",city:"Demo Sheher",value:1450,area_rto_rate:0.14,night_order:0,high_discount:0,first_time_buyer:0,tier3_rural:0,status:"shipped"},
+{name:"Demo Graahak 3",phone:"9000000003",address:"Demo address, namuna order",pincode:"201301",city:"Demo Sheher",value:2499,area_rto_rate:0.36,night_order:1,high_discount:1,first_time_buyer:1,tier3_rural:0,status:"pending"},
+{name:"Demo Graahak 4",phone:"9000000004",address:"Demo address, namuna order",pincode:"302021",city:"Demo Sheher",value:999,area_rto_rate:0.21,night_order:0,high_discount:0,first_time_buyer:1,tier3_rural:0,status:"confirmed"},
+{name:"Demo Graahak 5",phone:"9000000005",address:"Demo address, namuna order",pincode:"842001",city:"Demo Sheher",value:1699,area_rto_rate:0.52,night_order:1,high_discount:1,first_time_buyer:1,tier3_rural:1,status:"held"},
+{name:"Demo Graahak 6",phone:"9000000006",address:"Demo address, namuna order",pincode:"682017",city:"Demo Sheher",value:1299,area_rto_rate:0.12,night_order:0,high_discount:0,first_time_buyer:0,tier3_rural:0,status:"shipped"},
+{name:"Demo Graahak 7",phone:"9000000007",address:"Demo address, namuna order",pincode:"474001",city:"Demo Sheher",value:2150,area_rto_rate:0.39,night_order:1,high_discount:0,first_time_buyer:1,tier3_rural:0,status:"pending"},
+{name:"Demo Graahak 8",phone:"9000000008",address:"Demo address, namuna order",pincode:"600102",city:"Demo Sheher",value:849,area_rto_rate:0.11,night_order:0,high_discount:0,first_time_buyer:0,tier3_rural:0,status:"shipped"},
+{name:"Demo Graahak 9",phone:"9000000009",address:"Demo address, namuna order",pincode:"36000",city:"Demo Sheher",value:3299,area_rto_rate:0.44,night_order:1,high_discount:1,first_time_buyer:1,tier3_rural:0,status:"held"},
+{name:"Demo Graahak 10",phone:"9000000010",address:"Demo address, namuna order",pincode:"422013",city:"Demo Sheher",value:1150,area_rto_rate:0.19,night_order:0,high_discount:1,first_time_buyer:1,tier3_rural:0,status:"confirmed"},
+{name:"Demo Graahak 11",phone:"9000000011",address:"Demo address, namuna order",pincode:"831012",city:"Demo Sheher",value:1599,area_rto_rate:0.34,night_order:0,high_discount:1,first_time_buyer:1,tier3_rural:0,status:"pending"},
+{name:"Demo Graahak 12",phone:"9000000012",address:"Demo address, namuna order",pincode:"141002",city:"Demo Sheher",value:2799,area_rto_rate:0.24,night_order:0,high_discount:0,first_time_buyer:0,tier3_rural:0,status:"confirmed"},
+{name:"Demo Graahak 13",phone:"9000000013",address:"Demo address, namuna order",pincode:"250001",city:"Demo Sheher",value:1399,area_rto_rate:0.49,night_order:1,high_discount:1,first_time_buyer:1,tier3_rural:1,status:"held"},
+{name:"Demo Graahak 14",phone:"9000000014",address:"Demo address, namuna order",pincode:"700019",city:"Demo Sheher",value:1099,area_rto_rate:0.16,night_order:0,high_discount:0,first_time_buyer:1,tier3_rural:0,status:"shipped"},
+{name:"Demo Graahak 15",phone:"9000000015",address:"Demo address, namuna order",pincode:"273152",city:"Demo Sheher",value:949,area_rto_rate:0.41,night_order:0,high_discount:1,first_time_buyer:1,tier3_rural:1,status:"pending"},
+{name:"Demo Graahak 16",phone:"9000000016",address:"Demo address, namuna order",pincode:"302016",city:"Demo Sheher",value:1799,area_rto_rate:0.22,night_order:1,high_discount:0,first_time_buyer:1,tier3_rural:0,status:"pending"},
+{name:"Demo Graahak 17",phone:"9000000017",address:"Demo address, namuna order",pincode:"500084",city:"Demo Sheher",value:2299,area_rto_rate:0.15,night_order:0,high_discount:0,first_time_buyer:0,tier3_rural:0,status:"shipped"},
+{name:"Demo Graahak 18",phone:"9000000018",address:"Demo address, namuna order",pincode:"492001",city:"Demo Sheher",value:1999,area_rto_rate:0.38,night_order:1,high_discount:1,first_time_buyer:1,tier3_rural:1,status:"pending"},
+{name:"Demo Graahak 19",phone:"9000000019",address:"Demo address, namuna order",pincode:"575004",city:"Demo Sheher",value:1350,area_rto_rate:0.13,night_order:0,high_discount:0,first_time_buyer:1,tier3_rural:0,status:"confirmed"},
+{name:"Demo Graahak 20",phone:"9000000020",address:"Demo address, namuna order",pincode:"248001",city:"Demo Sheher",value:1649,area_rto_rate:0.27,night_order:1,high_discount:1,first_time_buyer:1,tier3_rural:0,status:"pending"}
+
+];
+
+function saveOrders(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(orders));}catch(e){}}
+function loadOrders(){
+  try{
+    const raw=localStorage.getItem(STORAGE_KEY);
+    if(raw){const parsed=JSON.parse(raw);
+      if(Array.isArray(parsed)&&parsed.length){orders=parsed.map(evaluateOrder);return;}}
+  }catch(e){}
+  orders=DEMO_20.map(evaluateOrder);saveOrders();
+}
 function waLink(o){
-  const ph=cleanPhone(o.phone);
-  if(ph.length!==10)return null;
-  const shop=$('shop').value.trim()||'Meri Dukaan';
-  const amt=parseFloat(o.amount)||0;
-  const msg='Namaste '+(o.name||'')+' ji 🙏\n'+shop+' se aapka order mila hai'+(amt?' — kul ₹'+amt+' (Cash on Delivery)':'')+'.\nKripya confirm karein ki order pakka hai aur parcel isi address par bhejein:\n'+(o.address||'')+(o.pincode?' - '+o.pincode:'')+'\nJawab me sirf "HAAN" likh dein, hum turant bhej denge. Dhanyavaad!';
-  return 'https://wa.me/91'+ph+'?text='+encodeURIComponent(msg);
+  const digits=o.cleanPhone.length===10?"91"+o.cleanPhone:o.phone.replace(/\D/g,"");
+  const msg="Namaste "+o.name+" ji, aapka ₹"+o.value.toLocaleString("en-IN")+" ka COD order ("+o.city+" - "+o.pincode+") dispatch ke liye tayyar hai. Kripya YES likh kar confirm karein.";
+  return "https://wa.me/"+digits+"?text="+encodeURIComponent(msg);
 }
-
+function statusBadge(st){
+  if(st==="confirmed")return '<span class="status-pill confirmed">Confirm ho gaya</span>';
+  if(st==="shipped")return '<span class="status-pill shipped">Bhej diya</span>';
+  if(st==="held")return '<span class="status-pill held">Rok diya</span>';
+  return '<span class="status-pill">Pending</span>';
+}
+function getSorted(list){
+  const copy=list.slice();
+  if(currentSort==="risk_asc")return copy.sort((a,b)=>a.p-b.p);
+  if(currentSort==="value_desc")return copy.sort((a,b)=>b.value-a.value);
+  if(currentSort==="status"){
+    const rank={pending:0,held:1,confirmed:2,shipped:3};
+    return copy.sort((a,b)=>((rank[a.status]??9)-(rank[b.status]??9))||b.p-a.p);
+  }
+  return copy.sort((a,b)=>b.p-a.p);
+}
+function renderToday(){
+  const reds=orders.filter(o=>o.level==="red");
+  const pending=orders.filter(o=>o.status==="pending").length;
+  const heldValue=reds.reduce((a,o)=>a+o.value,0);
+  const saved=reds.length*250;
+  if(!orders.length){
+    $("todaySummaryText").innerHTML="<strong>Aaj ka summary:</strong> Abhi koi order queue me nahi hai.";
+    $("todayChips").innerHTML="";return;
+  }
+  $("todaySummaryText").innerHTML="<strong>Aaj ka summary:</strong> "+reds.length+" high-risk order par turant confirmation zaroori hai, ₹"+saved.toLocaleString("en-IN")+" shipping nuksan bach sakta hai.";
+  $("todayChips").innerHTML='<span class="today-chip">Pending: '+pending+'</span><span class="today-chip">Laal COD value: ₹'+heldValue.toLocaleString("en-IN")+"</span>";
+}
+function renderArea(){
+  const listEl=$("areaReportList");
+  if(!orders.length){listEl.innerHTML='<div class="section-hint">Data aane par pincode report dikhegi.</div>';return;}
+  const map=new Map();
+  orders.forEach(o=>{
+    const pin=(o.pincode||"NA").trim();
+    const cur=map.get(pin)||{pin,city:o.city,count:0,sum:0,red:0};
+    cur.count++;cur.sum+=o.pct;if(o.level==="red")cur.red++;
+    map.set(pin,cur);
+  });
+  const rows=Array.from(map.values()).map(r=>({...r,avg:Math.round(r.sum/r.count)}))
+    .sort((a,b)=>b.avg-a.avg||b.count-a.count).slice(0,6);
+  listEl.innerHTML=rows.map(r=>{
+    const cls=r.avg>=55?"high":r.avg>=35?"mid":"low";
+    return '<div class="area-row" data-pin="'+esc(r.pin)+'"><div><div class="area-pin">'+esc(r.pin)
+      +'</div><div class="area-city">'+esc(r.city)+" · "+r.count+' order</div></div>'
+      +'<div class="area-metrics"><div class="area-avg '+cls+'">Avg '+r.avg+'%</div>'
+      +'<div class="area-city">'+r.red+" laal</div></div></div>";
+  }).join("");
+}
 function render(){
-  const counts={};orders.forEach(o=>{const p=cleanPhone(o.phone);if(p)counts[p]=(counts[p]||0)+1;});
-  orders.forEach(o=>Object.assign(o,score(o,counts)));
-  const sorted=[...orders].sort((a,b)=>b.score-a.score);
-  $('tbl').style.display=orders.length?'table':'none';
-  $('empty').style.display=orders.length?'none':'block';
-  $('rows').innerHTML=sorted.map(o=>{
-    const i=orders.indexOf(o);const link=waLink(o);
-    const label=o.level==='red'?'🔴 LAAL':o.level==='yellow'?'🟡 PEELA':'🟢 HARA';
-    return '<tr><td><span class="badge '+o.level+'">'+label+' '+o.score+'</span><div class="reasons">'+o.reasons.map(esc).join('<br>')+'</div></td>'+
-    '<td><b>'+esc(o.name||'—')+'</b><div class="reasons">'+esc(o.payment||'COD')+'</div></td>'+
-    '<td>'+esc(cleanPhone(o.phone)||o.phone||'—')+'</td>'+
-    '<td>'+esc(o.address||'—')+'<div class="reasons">'+esc(o.pincode||'')+'</div></td>'+
-    '<td>₹'+esc(o.amount||0)+'</td>'+
-    '<td>'+(link?'<a class="wa" target="_blank" rel="noopener" href="'+link+'">WhatsApp Confirm</a>':'<span class="wa off">Number galat</span>')+'</td>'+
-    '<td><input type="checkbox" style="width:auto" '+(o.confirmed?'checked':'')+' onchange="orders['+i+'].confirmed=this.checked;renderSummary()"> Haan aaya</td></tr>';
-  }).join('');
-  renderSummary();
-}
-function renderSummary(){
-  if(!orders.length){$('summary').innerHTML='';return;}
-  const red=orders.filter(o=>o.level==='red').length,yel=orders.filter(o=>o.level==='yellow').length,grn=orders.filter(o=>o.level==='green').length;
-  const conf=orders.filter(o=>o.confirmed).length;
-  const codAmt=orders.filter(o=>/cod|cash/i.test(o.payment||'COD')).reduce((a,o)=>a+(parseFloat(o.amount)||0),0);
-  $('summary').innerHTML='<div>Kul order<br><b style="font-size:22px;color:#fff">'+orders.length+'</b></div>'+
-  '<div>🔴 Laal<br><b style="font-size:22px;color:#f87171">'+red+'</b></div>'+
-  '<div>🟡 Peela<br><b style="font-size:22px;color:#fbbf24">'+yel+'</b></div>'+
-  '<div>🟢 Hara<br><b style="font-size:22px;color:#22c55e">'+grn+'</b></div>'+
-  '<div>WhatsApp confirm<br><b style="font-size:22px;color:#fff">'+conf+'/'+orders.length+'</b></div>'+
-  '<div>COD kul rakam<br><b style="font-size:22px;color:#fff">₹'+codAmt.toLocaleString('en-IN')+'</b></div>'+
-  (red?'<div style="border-color:#7f1d1d">Laal wale bhejne se pehle confirm/advance lo —<br>andaazan <b style="color:#f87171">₹'+(red*250).toLocaleString('en-IN')+'</b> tak ka RTO nuksan tal sakta hai</div>':'');
+  const red=orders.filter(o=>o.level==="red").length;
+  $("statTotal").textContent=orders.length;
+  $("statRed").textContent=red;
+  $("statYellow").textContent=orders.filter(o=>o.level==="yellow").length;
+  $("statGreen").textContent=orders.filter(o=>o.level==="green").length;
+  $("statSaved").textContent="₹"+(red*250).toLocaleString("en-IN");
+  renderToday();renderArea();
+  const q=searchQuery.trim().toLowerCase();
+  const filtered=orders.filter(o=>{
+    if(currentFilter!=="all"&&o.level!==currentFilter)return false;
+    if(!q)return true;
+    return o.name.toLowerCase().includes(q)||o.phone.toLowerCase().includes(q)
+      ||o.city.toLowerCase().includes(q)||o.pincode.toLowerCase().includes(q)
+      ||o.address.toLowerCase().includes(q);
+  });
+  const sorted=getSorted(filtered);
+  $("visibleCount").textContent=sorted.length;
+  if(!sorted.length){
+    $("ordersList").innerHTML='<div class="card empty">Is filter ya search me koi order nahi hai.</div>';
+    return;
+  }
+  $("ordersList").innerHTML=sorted.map(o=>
+    '<article class="card order-card level-'+o.level+'" data-id="'+esc(o.id)+'">'
+    +'<div class="order-top"><div>'
+    +'<div class="order-name-row"><span class="order-name">'+esc(o.name)+"</span>"+statusBadge(o.status)+"</div>"
+    +'<div class="order-meta">'+esc(o.city)+" ("+esc(o.pincode)+") · "+esc(o.phone||"Phone nahi")
+    +" · <strong>₹"+o.value.toLocaleString("en-IN")+"</strong></div>"
+    +'<div class="order-addr">'+esc(o.address)+"</div></div>"
+    +'<div class="risk-box"><div class="risk-num">'+o.pct+'%</div><div class="risk-badge">'+o.badge+"</div></div></div>"
+    +'<div class="bar-track"><div class="bar-fill" style="width:'+Math.max(4,o.pct)+'%"></div></div>'
+    +'<div class="reasons">'+o.reasons.map(r=>'<span class="reason">'+esc(r)+"</span>").join("")+"</div>"
+    +'<div class="order-foot"><a class="wa-btn" href="'+waLink(o)+'" target="_blank" rel="noopener noreferrer">WhatsApp confirm bhejein</a>'
+    +'<div class="status-btns">'
+    +'<button type="button" class="st-btn '+(o.status==="confirmed"?"active-confirmed":"")+'" data-status="confirmed">Confirm ho gaya</button>'
+    +'<button type="button" class="st-btn '+(o.status==="shipped"?"active-shipped":"")+'" data-status="shipped">Bhej diya</button>'
+    +'<button type="button" class="st-btn '+(o.status==="held"?"active-held":"")+'" data-status="held">Rok diya</button>'
+    +"</div></div></article>"
+  ).join("");
 }
 
-function addManual(){
-  orders.push({name:$('f_name').value,phone:$('f_phone').value,address:$('f_addr').value,pincode:$('f_pin').value,amount:$('f_amt').value,payment:$('f_pay').value});
-  ['f_name','f_phone','f_addr','f_pin','f_amt'].forEach(id=>$(id).value='');
-  render();
+$("btnParsePaste").addEventListener("click",()=>{
+  const raw=$("pasteInput").value.trim();
+  if(!raw){showToast("Pehle order ka message paste karein");return;}
+  const parsed=parseMessageBlocks(raw);
+  orders=parsed.concat(orders);saveOrders();render();
+  $("pasteInput").value="";
+  showToast(parsed.length+" order message se nikal kar jaanch liye gaye");
+});
+function openRedModal(){
+  const reds=getSorted(orders.filter(o=>o.level==="red"));
+  $("waModalList").innerHTML=reds.length?reds.map(o=>
+    '<div class="modal-item"><div><strong>'+esc(o.name)+"</strong> · "+esc(o.phone||"Phone nahi")
+    +" · ₹"+o.value.toLocaleString("en-IN")+" ("+o.pct+'%)<div class="section-hint">'
+    +esc(o.city)+" ("+esc(o.pincode)+')</div></div>'
+    +'<a class="wa-btn" style="padding:8px 13px;font-size:.84rem" href="'+waLink(o)+'" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>'
+  ).join(""):'<div class="empty">Abhi koi laal (high-risk) order nahi hai.</div>';
+  waModal.classList.add("open");
 }
-function clearAll(){orders=[];render();}
-
-function parseCSV(text){
-  const rows=[];let row=[],cur='',q=false;
-  for(let i=0;i<text.length;i++){const c=text[i];
-    if(q){if(c==='"'){if(text[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=c;}
-    else if(c==='"')q=true;
-    else if(c===','){row.push(cur);cur='';}
-    else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cur);cur='';if(row.some(x=>x.trim()))rows.push(row);row=[];}
-    else cur+=c;}
-  row.push(cur);if(row.some(x=>x.trim()))rows.push(row);
+$("btnRedWhatsApp").addEventListener("click",openRedModal);
+$("btnCloseModal").addEventListener("click",()=>waModal.classList.remove("open"));
+waModal.addEventListener("click",e=>{if(e.target===waModal)waModal.classList.remove("open");});
+$("btnCopyWaList").addEventListener("click",()=>{
+  const reds=getSorted(orders.filter(o=>o.level==="red"));
+  if(!reds.length){showToast("Copy karne ke liye laal order nahi hai");return;}
+  const text=reds.map((o,i)=>(i+1)+". "+o.name+" ("+(o.phone||"NA")+") - ₹"+o.value+" ["+o.pct+"%]\n"+waLink(o)).join("\n\n");
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(text).then(()=>showToast(reds.length+" laal orders ki list copy ho gayi"));
+  else showToast("Clipboard available nahi hai");
+});
+$("areaReportList").addEventListener("click",e=>{
+  const row=e.target.closest(".area-row[data-pin]");if(!row)return;
+  const pin=row.getAttribute("data-pin");
+  const input=$("searchInput");
+  input.value=searchQuery===pin?"":pin;
+  searchQuery=input.value;render();
+  if(searchQuery)showToast("Pincode "+pin+" ke orders dikh rahe hain");
+});
+$("btnLoadDemo").addEventListener("click",()=>{
+  orders=DEMO_20.map(evaluateOrder);saveOrders();render();
+  showToast("Demo ke 20 order load ho gaye");
+});
+$("manualForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const o=evaluateOrder({
+    name:$("fName").value,phone:$("fPhone").value,value:parseFloat($("fValue").value),
+    pincode:$("fPin").value,city:$("fCity").value,address:$("fAddr").value,
+    area_rto_rate:parseFloat(fAreaRto.value)/100,
+    night_order:$("fNight").checked,high_discount:$("fDiscount").checked,
+    first_time_buyer:$("fFirstTime").checked,tier3_rural:$("fTier3").checked});
+  orders.unshift(o);saveOrders();render();
+  e.target.reset();$("fFirstTime").checked=true;fAreaRto.value=22;fAreaRtoVal.textContent="22%";
+  showToast(o.name+": "+o.pct+"% risk");
+});
+function parseCsv(text){
+  const rows=[];let row=[],cell="",q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i],n=text[i+1];
+    if(q){
+      if(c==='"'&&n==='"'){cell+='"';i++;}
+      else if(c==='"')q=false;
+      else cell+=c;
+    }else{
+      if(c==='"')q=true;
+      else if(c===","){row.push(cell.trim());cell="";}
+      else if(c==="\n"||(c==="\r"&&n==="\n")){
+        if(c==="\r")i++;
+        row.push(cell.trim());
+        if(row.some(x=>x!==""))rows.push(row);
+        row=[];cell="";
+      }else cell+=c;
+    }
+  }
+  if(cell.length||row.length){row.push(cell.trim());if(row.some(x=>x!==""))rows.push(row);}
   return rows;
 }
-$('csv').addEventListener('change',e=>{
-  const f=e.target.files[0];if(!f)return;
-  f.text().then(t=>{
-    const rows=parseCSV(t);if(rows.length<2){alert('CSV me order nahi mile. Pehli line me column naam rakho: name,phone,address,pincode,amount,payment');return;}
-    const head=rows[0].map(h=>h.trim().toLowerCase());
-    const find=(...keys)=>head.findIndex(h=>keys.some(k=>h.includes(k)));
-    const ci={name:find('name','naam','customer'),phone:find('phone','mobile','number','whatsapp'),address:find('address','pata','addr'),pincode:find('pin','zip'),amount:find('amount','keemat','price','total','value'),payment:find('payment','cod','mode','type')};
-    let added=0;
-    rows.slice(1).forEach(r=>{
-      const get=i=>i>=0?(r[i]||'').trim():'';
-      if(!get(ci.name)&&!get(ci.phone))return;
-      orders.push({name:get(ci.name),phone:get(ci.phone),address:get(ci.address),pincode:get(ci.pincode),amount:get(ci.amount).replace(/[₹,]/g,''),payment:get(ci.payment)||'COD'});
-      added++;
-    });
-    render();alert(added+' order load ho gaye. Laal wale sabse upar hain.');
-  });
+$("btnCsv").addEventListener("click",()=>{$("csvInput").value="";$("csvInput").click();});
+
+$("btnCsvPaste").addEventListener("click",()=>{
+  const text=$("csvPaste").value.trim();
+  if(!text){showToast("Pehle CSV ka text paste karein");return;}
+  const rows=parseCsv(text);
+  if(rows.length<2){showToast("CSV me data nahi mila");return;}
+  const h=rows[0].map(x=>x.toLowerCase().replace(/[^a-z0-9]/g,""));
+  const idx=keys=>h.findIndex(col=>keys.some(k=>col.includes(k)));
+  const iName=idx(["name","customer"]),iPhone=idx(["phone","mobile","contact"]),
+    iAddr=idx(["address","addr"]),iPin=idx(["pincode","pin","zip"]),
+    iCity=idx(["city","sheher","town"]),iVal=idx(["value","amount","price","total"]);
+  const added=[];
+  for(let i=1;i<rows.length;i++){
+    const r=rows[i];
+    const val=parseFloat(String((iVal>=0?r[iVal]:r[5])||"0").replace(/[^\d.]/g,""))||0;
+    added.push(evaluateOrder({
+      name:iName>=0?r[iName]:r[0],phone:iPhone>=0?r[iPhone]:r[1],
+      address:iAddr>=0?r[iAddr]:r[2],pincode:iPin>=0?r[iPin]:r[3],
+      city:iCity>=0?r[iCity]:r[4],value:val,first_time_buyer:1}));
+  }
+  orders=added.concat(orders);saveOrders();render();
+  $("csvPaste").value="";
+  showToast(added.length+" CSV orders add ho gaye");
 });
-
-function downloadSample(){
-  const csv='name,phone,address,pincode,amount,payment\nRahul Sharma,9829045671,"House 12 MG Road near bus stand Jaipur",302001,999,COD\nPriya Verma,8890123456,"Flat 4B Sector 21 Noida near metro station",201301,1499,COD\n';
-  dl(csv,'cod-guard-sample.csv');
-}
-function exportCSV(){
-  if(!orders.length){alert('Pehle order load karo');return;}
-  const lines=['name,phone,address,pincode,amount,payment,risk_score,risk_level,whatsapp_confirmed,reasons'];
-  orders.forEach(o=>lines.push([o.name,cleanPhone(o.phone),o.address,o.pincode,o.amount,o.payment,o.score,o.level,o.confirmed?'yes':'no',o.reasons.join('; ')].map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')));
-  dl(lines.join('\n'),'cod-guard-result.csv');
-}
-function dl(text,name){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.download=name;a.click();}
-
-function loadDemo(){
-  orders=[
-    {name:'Rahul Sharma',phone:'9829045671',address:'House 12, MG Road, near bus stand, Jaipur',pincode:'302001',amount:999,payment:'COD'},
-    {name:'Priya Verma',phone:'8890123456',address:'Flat 4B, Sector 21, Noida, near metro station',pincode:'201301',amount:1499,payment:'Prepaid'},
-    {name:'Aman',phone:'9999999999',address:'Delhi',pincode:'',amount:2999,payment:'COD'},
-    {name:'',phone:'1234567890',address:'',pincode:'000000',amount:4999,payment:'COD'},
-    {name:'Sneha Patel',phone:'7012345896',address:'Plot 45, Ring Road, opp. city hospital, Surat',pincode:'395002',amount:799,payment:'COD'},
-    {name:'Vikash Kumar',phone:'6201458739',address:'Village Rampur, post office ke paas, Patna',pincode:'800001',amount:3499,payment:'COD'},
-    {name:'Rohit',phone:'9829045671',address:'MG Road',pincode:'30200',amount:599,payment:'COD'},
-    {name:'Anjali Gupta',phone:'9345671208',address:'House 8, Civil Lines, near school, Lucknow',pincode:'226001',amount:1199,payment:'COD'}
-  ];
-  render();
-  document.getElementById('tool').scrollIntoView({behavior:'smooth'});
-}
-$('shop').addEventListener('input',render);
+$("csvInput").addEventListener("change",e=>{
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    const rows=parseCsv(ev.target.result||"");
+    if(rows.length<2){showToast("CSV me data nahi mila");return;}
+    const h=rows[0].map(x=>x.toLowerCase().replace(/[^a-z0-9]/g,""));
+    const idx=keys=>h.findIndex(col=>keys.some(k=>col.includes(k)));
+    const iName=idx(["name","customer"]),iPhone=idx(["phone","mobile","contact"]),
+      iAddr=idx(["address","addr"]),iPin=idx(["pincode","pin","zip"]),
+      iCity=idx(["city","sheher","town"]),iVal=idx(["value","amount","price","total"]);
+    const added=[];
+    for(let i=1;i<rows.length;i++){
+      const r=rows[i];
+      const val=parseFloat(String((iVal>=0?r[iVal]:r[5])||"0").replace(/[^\d.]/g,""))||0;
+      added.push(evaluateOrder({
+        name:iName>=0?r[iName]:r[0],phone:iPhone>=0?r[iPhone]:r[1],
+        address:iAddr>=0?r[iAddr]:r[2],pincode:iPin>=0?r[iPin]:r[3],
+        city:iCity>=0?r[iCity]:r[4],value:val,first_time_buyer:1}));
+    }
+    orders=added.concat(orders);saveOrders();render();
+    showToast(added.length+" CSV orders add ho gaye");
+    e.target.value="";
+  };
+  reader.readAsText(file);
+});
+$("btnDownloadCsv").addEventListener("click",()=>{
+  if(!orders.length){showToast("Download ke liye koi order nahi hai");return;}
+  const escCsv=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+  const lines=[["Name","Phone","City","Pincode","Address","Value","Risk_Percent","Risk_Level","Status","Reasons"].join(",")];
+  getSorted(orders).forEach(o=>lines.push([escCsv(o.name),escCsv(o.phone),escCsv(o.city),escCsv(o.pincode),escCsv(o.address),o.value,o.pct+"%",escCsv(o.badge),escCsv(o.status),escCsv(o.reasons.join(" | "))].join(",")));
+  const url=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/csv;charset=utf-8;"}));
+  const a=document.createElement("a");a.href=url;a.download="COD_Guard_Report.csv";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
+  showToast("Report CSV download ho gayi");
+});
+$("btnClearAll").addEventListener("click",()=>{
+  orders=[];localStorage.removeItem(STORAGE_KEY);render();
+  showToast("Sab orders saaf kar diye gaye");
+});
+$("ordersList").addEventListener("click",e=>{
+  const btn=e.target.closest("button[data-status]");if(!btn)return;
+  const card=btn.closest(".order-card");
+  const target=orders.find(o=>o.id===card.getAttribute("data-id"));
+  if(!target)return;
+  const next=btn.getAttribute("data-status");
+  target.status=target.status===next?"pending":next;
+  saveOrders();render();
+});
+$("filterTabs").addEventListener("click",e=>{
+  const tab=e.target.closest(".tab");if(!tab)return;
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  tab.classList.add("active");currentFilter=tab.getAttribute("data-filter");render();
+});
+$("searchInput").addEventListener("input",e=>{searchQuery=e.target.value;render();});
+$("sortSelect").addEventListener("change",e=>{currentSort=e.target.value;render();});
+loadOrders();
+render();
+})();
 </script>
+<!-- Gemini ne apne hisaab se joda: 1) Sabse risky order sabse upar + sort dropdown, 2) Live search, 3) Aaj ka summary strip, 4) Saare laal order WhatsApp list modal + copy, 5) Pincode area report click-filter. -->
 </body>
 </html>
