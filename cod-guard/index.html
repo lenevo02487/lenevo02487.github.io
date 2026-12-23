@@ -230,6 +230,7 @@ textarea.paste-area:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(15,9
     <div class="feed-controls">
       <input type="search" id="searchInput" class="search-input" placeholder="Naam, phone, sheher ya pincode se search karein...">
       <select id="sortSelect" class="sort-select">
+        <option value="new">Naye order pehle</option>
         <option value="risk_desc">Sabse risky sabse upar</option>
         <option value="risk_asc">Sabse kam risk pehle</option>
         <option value="value_desc">Sabse zyada keemat</option>
@@ -393,6 +394,7 @@ function statusBadge(st){
 }
 function getSorted(list){
   const copy=list.slice();
+  if(currentSort==="new")return copy;
   if(currentSort==="risk_asc")return copy.sort((a,b)=>a.p-b.p);
   if(currentSort==="value_desc")return copy.sort((a,b)=>b.value-a.value);
   if(currentSort==="status"){
@@ -432,6 +434,15 @@ function renderArea(){
       +'<div class="area-metrics"><div class="area-avg '+cls+'">Avg '+r.avg+'%</div>'
       +'<div class="area-city">'+r.red+" laal</div></div></div>";
   }).join("");
+}
+
+function showNewOrders(){
+  currentFilter="all";searchQuery="";currentSort="new";
+  const si=$("searchInput");if(si)si.value="";
+  const ss=$("sortSelect");if(ss)ss.value="new";
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.getAttribute("data-filter")==="all"));
+  render();
+  const el=$("ordersList");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
 }
 function render(){
   const red=orders.filter(o=>o.level==="red").length;
@@ -478,7 +489,7 @@ $("btnParsePaste").addEventListener("click",()=>{
   const raw=$("pasteInput").value.trim();
   if(!raw){showToast("Pehle order ka message paste karein");return;}
   const parsed=parseMessageBlocks(raw);
-  orders=parsed.concat(orders);saveOrders();render();
+  orders=parsed.concat(orders);saveOrders();showNewOrders();
   $("pasteInput").value="";
   showToast(parsed.length+" order message se nikal kar jaanch liye gaye");
 });
@@ -570,7 +581,7 @@ $("btnCsvPaste").addEventListener("click",()=>{
       address:iAddr>=0?r[iAddr]:r[2],pincode:iPin>=0?r[iPin]:r[3],
       city:iCity>=0?r[iCity]:r[4],value:val,first_time_buyer:1}));
   }
-  orders=added.concat(orders);saveOrders();render();
+  orders=added.concat(orders);saveOrders();showNewOrders();
   $("csvPaste").value="";
   showToast(added.length+" CSV orders add ho gaye");
 });
@@ -594,7 +605,7 @@ $("csvInput").addEventListener("change",e=>{
         address:iAddr>=0?r[iAddr]:r[2],pincode:iPin>=0?r[iPin]:r[3],
         city:iCity>=0?r[iCity]:r[4],value:val,first_time_buyer:1}));
     }
-    orders=added.concat(orders);saveOrders();render();
+    orders=added.concat(orders);saveOrders();showNewOrders();
     showToast(added.length+" CSV orders add ho gaye");
     e.target.value="";
   };
